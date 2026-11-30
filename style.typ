@@ -12,7 +12,7 @@
     ),
     footer: align(center)[
       #context counter(page).display()
-    ],
+    ]
   )
 
   set text(
@@ -31,7 +31,24 @@
     it,
   )
 
-  set heading(numbering: "1.a.i")
+  set heading(numbering: (..nums) => {
+    let ns = nums.pos()
+
+    if ns.len() == 1 {
+      if ns.first() == 1 {
+        [MC]
+      } else {
+        [Aufgabe #(ns.first() - 1)]
+      }
+    } else {
+      numbering("a.i", ..ns.slice(1))
+    }
+  })
+
+  
+
+  set heading(hanging-indent: 0pt)
+
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
@@ -212,6 +229,7 @@
 #let intr= $int_(RR^n)$
 #let intpi = $int_(-pi)^pi$
 #let int3 = $int_(RR^3)$
+#let ol(x) = $ overline(#x)$
 
 
 

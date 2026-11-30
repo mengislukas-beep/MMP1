@@ -223,12 +223,16 @@ $epsilon >0$
 $
   ex N in NN st  abs(a - a_n) < epsilon quadd fa n >=N
 $
-Also $ex N in NN $
+Thus implies  $ex N in NN st$
 $
-  abs(a(m) - a_n (m)) <  epsilon 2^(-m)  quadd fa n >= N
+  abs(a(m) - a_n (m)) <  epsilon 2^(-m)  quadd fa n >= N_m
+$
+let
+$
+  N_("max") = max{N_i bar i in NN}
 $
 $
-  baar(a - a_n) < epsilon sum_(m in NN)  2^(-m)  = epsilon quadd fa n >= N
+  baar(a - a_n) < epsilon sum_(m in NN)  2^(-m)  = epsilon quadd fa n >= N_("max")
 $
 =
 
